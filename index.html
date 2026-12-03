@@ -1,9 +1,12 @@
-<!DOCTYPE html>
+      <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>انسياب للنقل والخدمات اللوجستية | Inseyab Transport &amp; Logistics</title>
+  <title>انسياب للنقل والخدمات اللوجستية | نقل ثقيل ولوابد في السعودية</title>
+  <meta name="description" content="شركة انسياب للنقل والخدمات اللوجستية متخصصة في النقل الثقيل ونقل المعدات والآليات الثقيلة والخفيفة باللوابد المنخفضة في جميع مناطق المملكة العربية السعودية.">
+  <meta name="keywords" content="نقل ثقيل, لوابد, لوبد منخفض, نقل معدات ثقيلة, نقل آليات, سطحات لوابد, تأجير لوابد, نقل حفارات, نقل معدات في السعودية, انسياب للنقل والخدمات اللوجستية, Inseyab Transport">
+  <link rel="canonical" href="https://ansiablogistics.com.sa/">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
   <style>
     :root {
@@ -545,61 +548,3 @@
         <li><b>طلب العرض</b><br>أرسل نوع المعدة ووزنها ومواقع التحميل والتسليم.</li>
         <li><b>الدراسة والتخطيط</b><br>نحدد اللوبد المناسب والمسار والتصاريح.</li>
         <li><b>التحميل والتثبيت</b><br>فريق مدرّب يثبّت الحمولة وفق معايير السلامة.</li>
-        <li><b>التسليم</b><br>وصول آمن في الموعد المتفق عليه.</li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="contact" style="background:var(--surface)">
-    <div class="wrap">
-      <h2>اطلب عرض سعر</h2>
-      <p class="sub">املأ البيانات وسنتواصل معك بأسرع وقت.</p>
-      <div class="contact">
-        <form id="f">
-          <input id="n" placeholder="الاسم" required>
-          <input id="p" type="tel" placeholder="رقم الجوال" required>
-          <select id="t">
-            <option>حفارة</option>
-            <option>لودر</option>
-            <option>بلدوزر</option>
-            <option>رافعة</option>
-            <option>معدة أخرى</option>
-          </select>
-          <textarea id="d" rows="3" placeholder="موقع التحميل وموقع التسليم وأي تفاصيل"></textarea>
-          <button class="btn" type="submit">إرسال الطلب عبر واتساب</button>
-          <div id="msg"></div>
-        </form>
-        <div>
-          <h3>تواصل معنا</h3>
-          <p>
-            الجوال / واتساب: <a href="tel:+966554450168" dir="ltr">+966 55 445 0168</a><br>
-            النطاق: <span dir="ltr">ansiablogistics.com.sa</span><br>
-            البريد: <a href="mailto:info@ansiablogistics.com.sa" dir="ltr">info@ansiablogistics.com.sa</a><br>
-            ساعات العمل: على مدار الساعة
-          </p>
-          <div class="contact-links">
-            <a class="btn btn-wa" href="https://wa.me/966554450168" target="_blank" rel="noopener">تواصل عبر واتساب</a>
-            <a class="btn btn-call" href="tel:+966554450168">اتصال مباشر</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>© 2026 انسياب للنقل والخدمات اللوجستية. جميع الحقوق محفوظة.</footer>
-
-  <script>
-    document.getElementById('f').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var nameVal = document.getElementById('n').value.trim();
-      var phoneVal = document.getElementById('p').value.trim();
-      var typeVal = document.getElementById('t').value;
-      var detailsVal = document.getElementById('d').value.trim();
-      var text = 'طلب عرض سعر نقل - انسياب\nالاسم: ' + nameVal + '\nالجوال: ' + phoneVal + '\nالمعدة: ' + typeVal + '\nالتفاصيل: ' + detailsVal;
-      var waUrl = 'https://wa.me/966554450168?text=' + encodeURIComponent(text);
-      window.open(waUrl, '_blank', 'noopener');
-      document.getElementById('msg').textContent = 'تم فتح واتساب وتجهيز رسالة الطلب.';
-    });
-  </script>
-</body>
-</html>
