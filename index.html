@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>نقل ثقيل، لوابد، لوبد منخفض، ونقل معدات ثقيلة لوبد نقل انسياب للنقل والخدمات اللوجستية </title>
+  <title>انسياب للنقل والخدمات اللوجستية | نقل ثقيل ولوابد في السعودية</title>
   <meta name="description" content="شركة انسياب للنقل والخدمات اللوجستية متخصصة في النقل الثقيل ونقل المعدات والآليات الثقيلة والخفيفة باللوابد المنخفضة في جميع مناطق المملكة العربية السعودية.">
   <meta name="keywords" content="نقل ثقيل, لوابد, لوبد منخفض, نقل معدات ثقيلة, نقل آليات, سطحات لوابد, تأجير لوابد, نقل حفارات, نقل معدات في السعودية, انسياب للنقل والخدمات اللوجستية, Inseyab Transport">
   <link rel="canonical" href="https://ansiablogistics.com.sa/">
@@ -15,6 +15,7 @@
       --text: #1b1f24;
       --muted: #5b636d;
       --accent: #e8890c;
+      --accent-hover: #cf7605;
       --accent-ink: #1b1f24;
       --dark: #14181d;
       --line: #e2ded5;
@@ -54,7 +55,7 @@
     body {
       margin: 0;
       padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
       background: var(--bg);
       color: var(--text);
       font-family: "Tajawal", Tahoma, Arial, sans-serif;
@@ -70,9 +71,16 @@
     header {
       position: sticky;
       top: env(safe-area-inset-top, 0px);
-      z-index: 10;
-      background: var(--bg);
+      z-index: 20;
+      background: rgba(246, 244, 239, 0.94);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--line);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) header {
+        background: rgba(15, 19, 23, 0.92);
+      }
     }
 
     .nav {
@@ -98,6 +106,11 @@
       transform: skewX(-14deg);
       display: block;
       border-radius: 2px;
+      transition: transform 0.25s ease;
+    }
+
+    .logo:hover i {
+      transform: skewX(-14deg) scaleY(1.12);
     }
 
     nav {
@@ -112,6 +125,7 @@
       text-decoration: none;
       font-weight: 600;
       font-size: 0.95rem;
+      transition: color 0.2s ease;
     }
 
     nav a:hover {
@@ -130,6 +144,14 @@
       font-family: inherit;
       font-size: 1rem;
       cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover,
+    .btn:active {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(232, 137, 12, 0.25);
     }
 
     .btn-row {
@@ -140,9 +162,15 @@
     }
 
     .btn-outline {
-      background: rgba(20, 24, 29, 0.55);
+      background: rgba(20, 24, 29, 0.6);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline:hover,
+    .btn-outline:active {
+      background: rgba(255, 255, 255, 0.14);
+      box-shadow: none;
     }
 
     .hero {
@@ -164,6 +192,18 @@
       z-index: 2;
       width: 100%;
       padding-bottom: 56px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .hero h1 {
@@ -191,8 +231,22 @@
       position: relative;
       z-index: 2;
       height: 10px;
-      background: var(--accent);
-      opacity: 0.95;
+      background: repeating-linear-gradient(
+        -60deg,
+        var(--accent) 0 28px,
+        #ffb347 28px 38px
+      );
+      background-size: 76px 10px;
+      animation: roadMove 2.2s linear infinite;
+    }
+
+    @keyframes roadMove {
+      from {
+        background-position: 0 0;
+      }
+      to {
+        background-position: 76px 0;
+      }
     }
 
     section {
@@ -221,6 +275,14 @@
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 22px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover,
+    .card:active {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
     }
 
     .card h3 {
@@ -256,6 +318,13 @@
       border: 1px solid var(--line);
       border-radius: 12px;
       overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gallery-item:hover,
+    .gallery-item:active {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
     }
 
     .gallery-item img {
@@ -264,6 +333,11 @@
       height: 210px;
       object-fit: cover;
       background: var(--dark);
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.04);
     }
 
     .gallery-cap {
@@ -276,6 +350,8 @@
       background: var(--dark);
       color: #ffffff;
       padding: 40px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .stats .grid {
@@ -312,6 +388,10 @@
       border-bottom: 1px solid var(--line);
     }
 
+    tbody tr:hover {
+      background: rgba(232, 137, 12, 0.06);
+    }
+
     th {
       background: var(--dark);
       color: #ffffff;
@@ -333,6 +413,13 @@
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 20px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .steps li:hover,
+    .steps li:active {
+      transform: translateY(-3px);
+      border-color: var(--accent);
     }
 
     .steps li::before {
@@ -366,6 +453,12 @@
       color: var(--text);
       font-family: inherit;
       font-size: 1rem;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
     }
 
     .contact-links {
@@ -380,9 +473,37 @@
       color: #ffffff;
     }
 
+    .btn-wa:hover,
+    .btn-wa:active {
+      background: #15803d;
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.28);
+    }
+
     .btn-call {
       background: var(--dark);
       color: #ffffff;
+    }
+
+    .float-wa {
+      position: fixed;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      left: 18px;
+      z-index: 30;
+      background: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 11px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .float-wa:hover,
+    .float-wa:active {
+      background: #15803d;
+      transform: translateY(-2px);
     }
 
     #msg {
@@ -397,6 +518,14 @@
       text-align: center;
       padding: 24px 20px;
       font-size: 0.9rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
     }
 
     @media (max-width: 640px) {
@@ -578,6 +707,8 @@
       </div>
     </div>
   </section>
+
+  <a class="float-wa" href="https://wa.me/966554450168" target="_blank" rel="noopener">واتساب انسياب</a>
 
   <footer>© 2026 انسياب للنقل والخدمات اللوجستية. جميع الحقوق محفوظة.</footer>
 
